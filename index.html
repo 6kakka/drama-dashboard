@@ -223,7 +223,12 @@ details .inner{padding:12px 14px}
     <div id="cmpPanelA"></div>
     <div id="cmpPanelB"></div>
   </div>
-  <div class="card" style="margin-top:14px"><h3>核心指标对比 <span style="font-weight:400;font-size:12px;color:var(--sub)">🏆 绿色高亮 = 该项占优的一方</span></h3><div class="insight" id="cmpVerdict" style="margin:6px 0 10px"></div><div style="overflow:auto"><table id="cmpKpi" style="width:100%"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>核心指标对比 <span style="font-weight:400;font-size:12px;color:var(--sub)">🏆 绿色 = 占优方 · ⚖ = 持平</span></h3>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start;margin-top:8px">
+      <div style="overflow:auto"><table id="cmpKpi" style="width:100%"></table></div>
+      <div id="cmpSummary"></div>
+    </div>
+  </div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>7 日评级分布对比</h3><div id="c_cmp7" style="height:300px"></div></div>
     <div class="card"><h3>30 日评级分布对比</h3><div id="c_cmp30" style="height:300px"></div></div>
@@ -800,15 +805,21 @@ function renderEp(){
   function stat(arr){
     const s={n:arr.length,cnt7:{S:0,A:0,B:0,C:0,none:0},cnt30:{S:0,A:0,B:0,C:0,none:0},down:0,up:0,flat:0};
     s.wd=avg(arr.filter(x=>x.workDays!=null).map(x=>x.workDays));
-    s.du=avg(arr.filter(x=>x.dur!=null).map(x=>+x.dur));
+    s.du=avg(arr.filter(x=>x.dur!=null).map(x=>x.dur));
     s.ep=avg(arr.map(x=>parseFloat(x.eps)).filter(v=>!isNaN(v)&&v!=null));
     arr.forEach(x=>{s.cnt7[x.g7||"none"]++;s.cnt30[x.g30||"none"]++;
       if(x.g7&&x.g30){if(order[x.g30]<order[x.g7])s.down++;else if(order[x.g30]>order[x.g7])s.up++;else s.flat++;}});
     const graded=s.cnt7.S+s.cnt7.A+s.cnt7.B+s.cnt7.C;
     s.sa7=graded?Math.round((s.cnt7.S+s.cnt7.A)/graded*100):null;
+    // 生产侧指标
+    const pct=(ok,tot)=>tot?Math.round(ok/tot*100):null;
+    s.scriptSA=pct(arr.filter(x=>(x.scriptGrade||"").startsWith("S")||(x.scriptGrade||"").startsWith("A")).length,arr.filter(x=>x.scriptGrade).length);
+    s.filmSA=pct(arr.filter(x=>x.filmGrade==="S"||x.filmGrade==="A").length,arr.filter(x=>x.filmGrade).length);
+    s.adFit=pct(arr.filter(x=>x.adFit==="是").length,arr.filter(x=>x.adFit).length);
     return s;
   }
   const fmt=(v,unit)=>v==null?"—":(Number.isInteger(v)?v:v.toFixed(1))+unit;
+  const pct2=v=>v==null?"—":v+"%";
   function drawBar(id,sa,sb,tagA,tagB){
     const cats=["S","A","B","C","未评级"],keys=["S","A","B","C","none"];
     const opt={tooltip:{trigger:"axis"},legend:{data:[tagA,tagB],textStyle:{color:"#5b6472"}},
@@ -827,9 +838,10 @@ function renderEp(){
   function render(){
     const A=pick("A"),B=pick("B"),sa=stat(A),sb=stat(B);
     $("#cntA").innerHTML=`当前圈选 <b>${A.length}</b> 部`;$("#cntB").innerHTML=`当前圈选 <b>${B.length}</b> 部`;
-    // 逐项判优：dir="hi" 数值高者胜 / "lo" 数值低者胜；null=中性不判
+    // 逐项判优：dir="hi" 数值高者胜 / "lo" 低者胜；返回 "A"/"B"/"tie"/null（null=中性不判）
     const cmpNum=(a,b,dir)=>{
-      if(a==null||b==null||a===b)return null;
+      if(a==null||b==null)return null;
+      if(a===b)return "tie";
       if(dir==="hi")return a>b?"A":"B";
       return a<b?"A":"B";
     };
@@ -837,24 +849,42 @@ function renderEp(){
     const rows=[
       ["剧目数量",`${A.length} 部`,`${B.length} 部`,null],
       ["7 日已评级",`${g7A} 部`,`${g7B} 部`,null],
-      ["S+A 占比（7日已评级内）",sa.sa7==null?"—":sa.sa7+"%",sb.sa7==null?"—":sb.sa7+"%",cmpNum(sa.sa7,sb.sa7,"hi")],
+      ["S+A 占比（7日已评级内）",pct2(sa.sa7),pct2(sb.sa7),cmpNum(sa.sa7,sb.sa7,"hi")],
+      ["剧本评级 S/A 占比",pct2(sa.scriptSA),pct2(sb.scriptSA),cmpNum(sa.scriptSA,sb.scriptSA,"hi")],
+      ["成片评级 S/A 占比",pct2(sa.filmSA),pct2(sb.filmSA),cmpNum(sa.filmSA,sb.filmSA,"hi")],
+      ["适合投流占比",pct2(sa.adFit),pct2(sb.adFit),cmpNum(sa.adFit,sb.adFit,"hi")],
       ["30 日评级下调",`${sa.down} 部`,`${sb.down} 部`,cmpNum(sa.down,sb.down,"lo")],
       ["30 日评级上调",`${sa.up} 部`,`${sb.up} 部`,cmpNum(sa.up,sb.up,"hi")],
       ["平均实际工期",fmt(sa.wd," 天"),fmt(sb.wd," 天"),cmpNum(sa.wd,sb.wd,"lo")],
       ["平均总时长",fmt(sa.du," 分"),fmt(sb.du," 分"),null],
       ["平均集数",fmt(sa.ep," 集"),fmt(sb.ep," 集"),null]];
-    const cell=(v,w)=>w==="A"?`<td style="padding:8px 12px;font-weight:800;color:var(--green);background:rgba(24,165,95,.08)">🏆 ${v}</td>`
-      :w==="B"?`<td style="padding:8px 12px;color:var(--sub)">${v}</td>`
-      :`<td style="padding:8px 12px;font-weight:700">${v}</td>`;
+    const cell=(v,w)=>{
+      if(w==="A")return `<td style="padding:8px 12px;font-weight:800;color:var(--green);background:rgba(24,165,95,.08)">🏆 ${v}</td>`;
+      if(w==="B")return `<td style="padding:8px 12px;font-weight:800;color:var(--green);background:rgba(24,165,95,.08)">🏆 ${v}</td>`;
+      if(w==="tie")return `<td style="padding:8px 12px;font-weight:600;color:var(--sub)">⚖ ${v}</td>`;
+      return `<td style="padding:8px 12px;font-weight:700">${v}</td>`;
+    };
     $("#cmpKpi").innerHTML=`<thead><tr style="text-align:left"><th style="padding:8px 12px;color:var(--sub);font-weight:600">指标</th><th style="padding:8px 12px;color:var(--accent);font-weight:700">🅰 A 组</th><th style="padding:8px 12px;color:var(--gold);font-weight:700">🅱 B 组</th></tr></thead><tbody>`+
-      rows.map(r=>`<tr style="border-top:1px solid var(--line)"><td style="padding:8px 12px;color:var(--sub);font-size:13px">${r[0]}</td>${cell(r[1],r[3]==="A"?"A":null)}${cell(r[2],r[3]==="B"?"B":null)}</tr>`).join("")+`</tbody>`;
-    // 综合胜负结论
+      rows.map(r=>{
+        const w=r[3];
+        const wa=w==="A"?"A":w==="tie"?"tie":null;
+        const wb=w==="B"?"B":w==="tie"?"tie":null;
+        return `<tr style="border-top:1px solid var(--line)"><td style="padding:8px 12px;color:var(--sub);font-size:13px">${w&&w!=="tie"?`<span style="color:var(--green)">●</span> `:w==="tie"?`<span style="color:var(--sub)">⚖</span> `:""}${r[0]}</td>${cell(r[1],wa)}${cell(r[2],wb)}</tr>`;
+      }).join("")+`</tbody>`;
+    // 综合胜负 + 文字总结（右栏）
     const scoreA=rows.filter(r=>r[3]==="A").length, scoreB=rows.filter(r=>r[3]==="B").length;
+    const ties=rows.filter(r=>r[3]==="tie").length;
     const win=scoreA>scoreB?"A":scoreB>scoreA?"B":null;
-    $("#cmpVerdict").innerHTML=
-      scoreA+scoreB===0?`<span style="color:var(--sub)">两组暂无可判优的差异数据（评级/工期等指标缺失或持平）。</span>`
-      :win===null?`<span style="color:var(--sub)">两组势均力敌（关键指标 ${scoreA} : ${scoreB}）。</span>`
-      :`🏆 <b style="color:var(--green)">${win} 组综合占优</b>（关键指标 ${scoreA>scoreB?scoreA:scoreB} : ${scoreA>scoreB?scoreB:scoreA}）　<span style="color:var(--sub);font-size:12px">判优口径：S+A 占比、上调数越高越好；下调数、实际工期越少越好。中性指标（剧数、总时长、集数）不计分。</span>`;
+    const li=[];
+    li.push(scoreA+scoreB===0?`两组关键指标全部持平或缺失，无决定性差异。`
+      :win===null?`两组势均力敌：可判优指标 <b>${scoreA} : ${scoreB}</b> 打平${ties?`，另有 ${ties} 项持平`:''}。`
+      :`🏆 <b style="color:var(--green)">${win} 组综合占优</b>，可判优指标 <b>${scoreA>scoreB?scoreA:scoreB} : ${scoreA>scoreB?scoreB:scoreA}</b>${ties?`，另有 ${ties} 项持平`:''}。`);
+    rows.forEach(r=>{if(r[3]==="A")li.push(`<span style="color:var(--green)">✔</span> A 组占优 — ${r[0]}：<b>${r[1]}</b>（B 组 ${r[2]}）`);
+      if(r[3]==="B")li.push(`<span style="color:var(--green)">✔</span> B 组占优 — ${r[0]}：<b>${r[2]}</b>（A 组 ${r[1]}）`);});
+    if(Math.min(A.length,B.length)>0&&Math.abs(A.length-B.length)/Math.max(A.length,B.length)>0.3)
+      li.push(`<span style="color:var(--gold)">⚠</span> 两组样本量差异较大（${A.length} vs ${B.length}），均值类指标可能受小样本影响，结论建议结合单剧明细看。`);
+    if(A.length===0||B.length===0)li.push(`<span style="color:var(--gold)">⚠</span> ${A.length===0?"A":"B"} 组当前没有圈选到剧目，请放宽该组筛选条件。`);
+    $("#cmpSummary").innerHTML=`<div class="insight" style="margin:0"><div style="margin-bottom:8px">${li[0]}</div>${li.slice(1).map(t=>`<div style="margin:6px 0;font-size:13px;line-height:1.6">${t}</div>`).join("")}<div style="margin-top:10px;font-size:12px;color:var(--sub)">判优口径：各占比、上调数越高越好；下调数、实际工期越少越好。剧数、总时长、集数为中性参考。</div></div>`;
     drawBar("c_cmp7",sa.cnt7,sb.cnt7,"A组","B组");
     drawBar("c_cmp30",sa.cnt30,sb.cnt30,"A组","B组");
     const winBadge=tag=>win===tag?` <span class="tag" style="color:#fff;background:var(--green);border:none">🏆 胜</span>`:"";
