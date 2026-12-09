@@ -83,19 +83,11 @@ select:focus,input:focus{border-color:var(--accent)}
 .date-trigger{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;min-width:210px;justify-content:space-between}
 .date-trigger:hover{background:#f5f8ff}
 .date-trigger .cal-ico{font-size:16px;line-height:1;color:var(--sub)}
-.quickpills{display:inline-flex;gap:6px;flex-wrap:wrap}
-.qpill{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer;white-space:nowrap}
-.qpill:hover{border-color:var(--accent);color:var(--accent)}
-.qpill.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.date-clear{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap;align-items:center}
+.date-clear:hover{border-color:var(--red);color:var(--red)}
 .date-count{font-size:12px;color:var(--sub);margin-left:auto;white-space:nowrap}
 /* 日历弹出面板 */
-.date-panel{position:absolute;top:46px;left:0;z-index:60;display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(31,42,68,.18);padding:14px;gap:16px}
-.dp-left{width:150px;border-right:1px solid var(--line);padding-right:12px;display:flex;flex-direction:column;gap:4px}
-.dp-quick{text-align:left;border:none;background:transparent;color:var(--txt);border-radius:7px;padding:8px 10px;font-size:13px;cursor:pointer}
-.dp-quick:hover{background:#f2f5ff}
-.dp-quick.on{background:#eef3ff;color:var(--accent);font-weight:600}
-.dp-grp{font-size:11px;color:#9aa4b8;padding:8px 10px 2px;border-top:1px solid var(--line);margin-top:6px}
-.dp-hint{font-size:11px;color:#9aa4b8;line-height:1.6;padding:8px 10px;margin-top:auto}
+.date-panel{position:absolute;top:46px;left:0;z-index:60;display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(31,42,68,.18);padding:16px}
 .dp-right{width:560px}
 .dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .dp-head button{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--sub);font-size:14px;line-height:1}
@@ -257,27 +249,14 @@ details .inner{padding:12px 14px}
   <h2 class="page">剧集库</h2>
   <div class="page-desc">全部 <b id="libCount"></b> 部剧（以最新数据文档为准）· 当前筛选显示 <b id="libShown"></b> 部。评级“/”或空 = 未评级，不计入已评级统计。带 <span class="tag">→ 留存</span> 标记的剧可点击跳转到单剧留存分析。<b>鼠标悬停任意一行，可查看 7 日 / 30 日评级对应的数据起止时间段。</b></div>
   <div class="card">
-    <!-- 日期筛选器：作为最顶部筛选条件 -->
+    <!-- 上线日期筛选器：作为最顶部筛选条件（日历样式参考，字段沿用原「上线日期」） -->
     <div class="datebar">
       <div class="datebar-row">
-        <span class="datebar-cap">基准日期</span>
+        <span class="datebar-cap">上线日期</span>
         <button type="button" id="dateTrigger" class="date-trigger"><span id="dateRangeText">全部日期</span><span class="cal-ico">▦</span></button>
-        <div class="quickpills" id="quickPills">
-          <button type="button" class="qpill" data-r="today">当日复盘</button>
-          <button type="button" class="qpill" data-r="7">近7天复盘</button>
-          <button type="button" class="qpill" data-r="30">近30天复盘</button>
-          <button type="button" class="qpill active" data-r="all">全部</button>
-        </div>
+        <button type="button" id="dateClear" class="date-clear" style="display:none" title="清除日期筛选">清除</button>
         <span id="dateCount" class="date-count"></span>
         <div id="datePanel" class="date-panel" style="display:none">
-          <div class="dp-left">
-            <button type="button" class="dp-quick" data-q="latest">最新数据日</button>
-            <button type="button" class="dp-quick" data-q="today">今天</button>
-            <div class="dp-grp">范围快捷（截止日为准）</div>
-            <button type="button" class="dp-quick" data-q="7">近 7 天</button>
-            <button type="button" class="dp-quick" data-q="30">近 30 天</button>
-            <div class="dp-hint">在右侧面板依次点击 起始日 → 截止日<br>可自定义日期范围</div>
-          </div>
           <div class="dp-right">
             <div class="dp-head">
               <button type="button" data-nav="prevY" title="上一年">«</button><button type="button" data-nav="prevM" title="上一月">‹</button>
@@ -286,7 +265,7 @@ details .inner{padding:12px 14px}
             </div>
             <div class="dp-months" id="dpMonths"></div>
             <div class="dp-legend"><span><i class="lg has"></i>有数据</span><span><i class="lg none"></i>无数据</span><span><i class="lg sel"></i>当前选中</span></div>
-            <div class="dp-foot" id="dpFoot"></div>
+            <div class="dp-foot" id="dpFoot">依次点击起始日 → 截止日，可选任意范围</div>
           </div>
         </div>
       </div>
@@ -797,12 +776,11 @@ function renderEp(){
   let viewY=lp[0],viewM=lp[1]-1;
   let pickStart=null;
 
-  function applyRange(a,b,key){
+  function applyRange(a,b){
     F.d1=a||"";F.d2=b||"";
     $("#dateRangeText").textContent=(a&&b)?`${a} ~ ${b}`:(a?`${a} 起`:(b?`截止 ${b}`:"全部日期"));
-    $("#dateCount").textContent=(a||b)?`含 ${dayCount(a,b)} 个数据日`:"";
-    document.querySelectorAll("#quickPills .qpill").forEach(el=>el.classList.toggle("active",el.dataset.r===(key||"")));
-    document.querySelectorAll(".dp-quick").forEach(el=>el.classList.remove("on"));
+    $("#dateCount").textContent=(a||b)?`含 ${dayCount(a,b)} 个上线日`:"";
+    $("#dateClear").style.display=(a||b)?"inline-flex":"none";
     pickStart=null;renderCal();render();
   }
 
@@ -825,33 +803,18 @@ function renderEp(){
     let y2=viewY,m2=viewM+1;if(m2>11){m2=0;y2++;}
     $("#dpTitle").textContent=`${viewY}年${viewM+1}月 → ${y2}年${m2+1}月`;
     $("#dpMonths").innerHTML=mkMonth(viewY,viewM)+mkMonth(y2,m2);
-    $("#dpFoot").textContent=(F.d1&&F.d2)?`已选 ${F.d1} ~ ${F.d2} · 含 ${dayCount(F.d1,F.d2)} 个数据日`:(F.d1?`已选 ${F.d1} 起，请点选截止日`:"点击日期自定义范围");
+    $("#dpFoot").textContent=(F.d1&&F.d2)?`已选 ${F.d1} ~ ${F.d2} · 含 ${dayCount(F.d1,F.d2)} 个上线日`:(F.d1?`已选 ${F.d1} 起，请点选截止日`:"依次点击起始日 → 截止日，可选任意范围");
   }
 
   $("#dateTrigger").addEventListener("click",()=>{
     const p=$("#datePanel"),show=p.style.display==="none";
     p.style.display=show?"flex":"none";if(show)renderCal();
   });
+  $("#dateClear").addEventListener("click",e=>{e.stopPropagation();applyRange("","");});
   document.addEventListener("click",e=>{
     const p=$("#datePanel"),t=$("#dateTrigger");
     if(p.style.display!=="none"&&!p.contains(e.target)&&!t.contains(e.target))p.style.display="none";
   });
-  document.querySelectorAll("#quickPills .qpill").forEach(el=>el.addEventListener("click",()=>{
-    const r=el.dataset.r;
-    if(r==="all")applyRange("","","all");
-    else if(r==="today")applyRange(NOW,NOW,"today");
-    else if(r==="7")applyRange(shiftDay(NOW,-6),NOW,"7");
-    else if(r==="30")applyRange(shiftDay(NOW,-29),NOW,"30");
-    $("#datePanel").style.display="none";
-  }));
-  document.querySelectorAll(".dp-quick").forEach(el=>el.addEventListener("click",()=>{
-    document.querySelectorAll(".dp-quick").forEach(x=>x.classList.remove("on"));el.classList.add("on");
-    const q=el.dataset.q;
-    if(q==="latest")applyRange(latestDay,latestDay,"");
-    else if(q==="today")applyRange(NOW,NOW,"");
-    else if(q==="7")applyRange(shiftDay(NOW,-6),NOW,"");
-    else if(q==="30")applyRange(shiftDay(NOW,-29),NOW,"");
-  }));
   document.querySelectorAll(".dp-head button").forEach(el=>el.addEventListener("click",()=>{
     const n=el.dataset.nav;
     if(n==="prevM"){viewM--;if(viewM<0){viewM=11;viewY--;}}
@@ -865,14 +828,14 @@ function renderEp(){
     e.stopPropagation();
     const ds=c.dataset.d;
     if(!pickStart||(F.d1&&F.d2)){pickStart=ds;F.d1=ds;F.d2="";renderCal();}
-    else{const a=pickStart,b=ds;applyRange(a<=b?a:b,a<=b?b:a,"");}
+    else{const a=pickStart,b=ds;applyRange(a<=b?a:b,a<=b?b:a);}
   });
   renderCal();
 
   $("#f_reset").addEventListener("click",()=>{
     Object.assign(F,{kw:"",g7:"",g30:"",chg:"",new:"",team:"",d1:"",d2:"",retOnly:false});
     $("#libSearch").value="";$("#f_g7").value="";$("#f_g30").value="";$("#f_chg").value="";$("#f_new").value="";$("#f_team").value="";$("#f_ret").checked=false;
-    applyRange("","","all");
+    applyRange("","");
   });
   /* 导出 CSV（当前筛选结果，含全部列） */
   $("#f_export").addEventListener("click",()=>{
