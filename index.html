@@ -85,7 +85,9 @@ select:focus,input:focus{border-color:var(--accent)}
 .date-trigger .cal-ico{font-size:16px;line-height:1;color:var(--sub)}
 .date-clear{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap;align-items:center}
 .date-clear:hover{border-color:var(--red);color:var(--red)}
-.date-count{font-size:12px;color:var(--sub);margin-left:auto;white-space:nowrap}
+.date-count{font-size:12px;color:var(--sub);white-space:nowrap}
+.datebar-sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.datebar select{min-width:0;padding:7px 10px;font-size:12px}
 /* 日历弹出面板 */
 .date-panel{position:absolute;top:46px;left:0;z-index:60;display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(31,42,68,.18);padding:16px}
 .dp-right{width:560px}
@@ -256,6 +258,11 @@ details .inner{padding:12px 14px}
         <button type="button" id="dateTrigger" class="date-trigger"><span id="dateRangeText">全部日期</span><span class="cal-ico">▦</span></button>
         <button type="button" id="dateClear" class="date-clear" style="display:none" title="清除日期筛选">清除</button>
         <span id="dateCount" class="date-count"></span>
+        <span class="datebar-sep"></span>
+        <select id="f_team"><option value="">制作组</option></select>
+        <select id="f_channel"><option value="">频道</option></select>
+        <select id="f_tag1"><option value="">一级标签</option></select>
+        <select id="f_tag2"><option value="">二级标签</option></select>
         <div id="datePanel" class="date-panel" style="display:none">
           <div class="dp-right">
             <div class="dp-head">
@@ -287,7 +294,6 @@ details .inner{padding:12px 14px}
       <select id="f_g30"><option value="">30日评级：全部</option><option value="S">S 级</option><option value="A">A 级</option><option value="B">B 级</option><option value="C">C 级</option><option value="none">未出炉（/）</option></select>
       <select id="f_chg"><option value="">等级变化：全部</option><option value="up">↑ 上调</option><option value="down">↓ 下调</option><option value="flat">维持原级</option></select>
       <select id="f_new"><option value="">评级新鲜度：全部</option><option value="new7">🆕 本周期新出 7 日评级</option><option value="new30">🆕 本周期新出 30 日评级</option></select>
-      <select id="f_team"><option value="">制作组：全部</option></select>
       <label class="chk"><input type="checkbox" id="f_ret"> 仅看有逐集留存的剧</label>
     </div>
     <div class="tblbox" style="max-height:none"><table id="libTbl"></table></div>
@@ -694,11 +700,17 @@ function renderEp(){
 }
 /* ============ 剧集库 ============ */
 (function(){
-  const F={kw:"",g7:"",g30:"",chg:"",new:"",team:"",d1:"",d2:"",retOnly:false};
+  const F={kw:"",g7:"",g30:"",chg:"",new:"",team:"",channel:"",tag1:"",tag2:"",d1:"",d2:"",retOnly:false};
   const NOW=D.meta.now;
-  // 制作组下拉选项
-  const teams=[...new Set(D.lib.map(x=>x.team).filter(Boolean))].sort();
-  $("#f_team").innerHTML='<option value="">制作组：全部</option>'+teams.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  // 制作组 / 频道 / 一级标签 / 二级标签 下拉选项（数据来自飞书）
+  const fillSel=(id,label,key)=>{
+    const opts=[...new Set(D.lib.map(x=>x[key]).filter(Boolean))].sort();
+    $(id).innerHTML=`<option value="">${label}：全部</option>`+opts.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  };
+  fillSel("#f_team","制作组","team");
+  fillSel("#f_channel","频道","channel");
+  fillSel("#f_tag1","一级标签","tag1");
+  fillSel("#f_tag2","二级标签","tag2");
   const isNew=(x,k)=>{ // k="until7"/"until"：评级刚在本周期（近7天）出炉
     const u=x[k]; if(!u)return false;
     const d=daysBetween(u,NOW); return d>=0&&d<=7;
@@ -717,6 +729,9 @@ function renderEp(){
     if(F.new==="new7"&&!(x.g7&&isNew(x,"until7")))return false;
     if(F.new==="new30"&&!(x.g30&&x.g30!=="/"&&isNew(x,"until")))return false;
     if(F.team&&x.team!==F.team)return false;
+    if(F.channel&&x.channel!==F.channel)return false;
+    if(F.tag1&&x.tag1!==F.tag1)return false;
+    if(F.tag2&&x.tag2!==F.tag2)return false;
     if(F.d1&&x.launch&&x.launch<F.d1)return false;
     if(F.d2&&x.launch&&x.launch>F.d2)return false;
     if(F.retOnly&&!D.ret[x.alias])return false;
@@ -763,6 +778,9 @@ function renderEp(){
   $("#f_chg").addEventListener("change",e=>{F.chg=e.target.value;render();});
   $("#f_new").addEventListener("change",e=>{F.new=e.target.value;render();});
   $("#f_team").addEventListener("change",e=>{F.team=e.target.value;render();});
+  $("#f_channel").addEventListener("change",e=>{F.channel=e.target.value;render();});
+  $("#f_tag1").addEventListener("change",e=>{F.tag1=e.target.value;render();});
+  $("#f_tag2").addEventListener("change",e=>{F.tag2=e.target.value;render();});
   $("#f_ret").addEventListener("change",e=>{F.retOnly=e.target.checked;render();});
 
   /* ===== 日期筛选器（参考多维表格：基准日期 + 快捷范围 + 双月日历） ===== */
@@ -833,8 +851,8 @@ function renderEp(){
   renderCal();
 
   $("#f_reset").addEventListener("click",()=>{
-    Object.assign(F,{kw:"",g7:"",g30:"",chg:"",new:"",team:"",d1:"",d2:"",retOnly:false});
-    $("#libSearch").value="";$("#f_g7").value="";$("#f_g30").value="";$("#f_chg").value="";$("#f_new").value="";$("#f_team").value="";$("#f_ret").checked=false;
+    Object.assign(F,{kw:"",g7:"",g30:"",chg:"",new:"",team:"",channel:"",tag1:"",tag2:"",d1:"",d2:"",retOnly:false});
+    $("#libSearch").value="";$("#f_g7").value="";$("#f_g30").value="";$("#f_chg").value="";$("#f_new").value="";$("#f_team").value="";$("#f_channel").value="";$("#f_tag1").value="";$("#f_tag2").value="";$("#f_ret").checked=false;
     applyRange("","");
   });
   /* 导出 CSV（当前筛选结果，含全部列） */
