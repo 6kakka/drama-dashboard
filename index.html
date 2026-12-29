@@ -85,20 +85,37 @@ td.ipcell{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:now
 .selrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 select,input[type=text]{background:#fff;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;min-width:200px}
 select:focus,input:focus{border-color:var(--accent)}
-/* ==== 剧集库筛选栏 ==== */
-.datebar{position:relative;margin-bottom:12px}
-.datebar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.datebar-cap{font-size:12px;color:var(--sub);white-space:nowrap}
-.date-trigger{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;min-width:210px;justify-content:space-between}
-.date-trigger:hover{background:#f5f8ff}
-.date-trigger .cal-ico{font-size:16px;line-height:1;color:var(--sub)}
-.date-clear{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap;align-items:center}
+/* ==== 剧集库筛选栏（统一一行式：标签 + 控件 + 搜索/重置） ==== */
+.filter-panel{position:relative;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px;background:#f8faff;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.ff{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ff-cap{font-size:12px;color:#4a5568;font-weight:600;white-space:nowrap}
+.ff-ctrl{height:34px;border:1px solid #dcdfe6;border-radius:6px;background:#fff;color:#33405e;font-size:13px;padding:0 10px;outline:none;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,box-shadow .15s}
+.ff-ctrl:focus,.ff-ctrl:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,110,245,.12)}
+select.ff-ctrl{cursor:pointer;min-width:0;max-width:155px;padding-right:8px}
+input.ff-ctrl{min-width:190px}
+.ff-input-wrap{position:relative;display:inline-flex;align-items:center}
+.ff-input-wrap input{padding-right:28px}
+.ff-clear-ico{position:absolute;right:8px;color:#b4bccd;cursor:pointer;font-size:13px;line-height:1;display:none;user-select:none}
+.ff-clear-ico:hover{color:var(--sub)}
+.ff-input-wrap.has-val .ff-clear-ico{display:inline-block}
+.ff-actions{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.ff-btn{height:34px;border-radius:6px;font-size:13px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:.15s}
+.ff-btn-search{background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:600}
+.ff-btn-search:hover{filter:brightness(1.06)}
+.ff-btn-reset{background:#fff;border:1px solid #dcdfe6;color:#5a657c}
+.ff-btn-reset:hover{border-color:var(--accent);color:var(--accent)}
+.ff-btn-export{background:#fff;border:1px solid #dcdfe6;color:#5a657c}
+.ff-btn-export:hover{border-color:var(--accent);color:var(--accent)}
+.date-trigger{height:34px;border:1px solid #dcdfe6;background:#fff;color:#33405e;border-radius:6px;padding:0 10px;font-size:13px;cursor:pointer;white-space:nowrap;min-width:150px;justify-content:space-between;font-weight:400}
+.date-trigger:hover{border-color:var(--accent)}
+.date-trigger.chosen{border-color:var(--accent);color:var(--accent);font-weight:600;background:#f0f5ff}
+.date-trigger .cal-ico{font-size:14px;line-height:1;color:var(--sub)}
+.date-clear{height:34px;border:1px solid #dcdfe6;background:#fff;color:var(--sub);border-radius:6px;padding:0 10px;font-size:12px;cursor:pointer;white-space:nowrap;align-items:center}
 .date-clear:hover{border-color:var(--red);color:var(--red)}
-.date-count{font-size:12px;color:var(--sub);white-space:nowrap}
-.datebar-sep{width:1px;height:22px;background:var(--line);margin:0 4px}
-.datebar select{min-width:0;padding:7px 10px;font-size:12px}
+.date-count{font-size:11px;color:var(--sub);white-space:nowrap}
+.datebar-sep{width:1px;height:20px;background:var(--line);margin:0 2px}
 /* 日历弹出面板 */
-.date-panel{position:absolute;top:46px;left:0;z-index:60;display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(31,42,68,.18);padding:16px}
+.date-panel{position:absolute;top:calc(100% + 6px);left:16px;z-index:60;display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(31,42,68,.18);padding:16px}
 .dp-right{width:560px}
 .dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .dp-head button{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--sub);font-size:14px;line-height:1}
@@ -123,20 +140,37 @@ select:focus,input:focus{border-color:var(--accent)}
 .lg.none{background:#e3e8f0}
 .lg.sel{border:2px solid #f5a623;background:#fff6e8}
 .dp-foot{text-align:right;font-size:12px;color:var(--sub);margin-top:6px}
-/* 搜索/操作/筛选分区 */
-.libtoolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.libtoolbar input[type=text]{flex:1;max-width:420px}
-.libactions{display:flex;gap:8px}
-.btn-ghost{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;color:var(--sub);cursor:pointer;font-size:13px}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.btn-primary{border:1px solid var(--accent);background:var(--accent);border-radius:8px;padding:8px 14px;color:#fff;cursor:pointer;font-size:13px;font-weight:600}
-.btn-primary:hover{filter:brightness(1.06)}
-.libfilters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;background:#f8faff;border:1px solid var(--line);border-radius:10px}
-.libfilters select{min-width:0;flex:0 1 auto}
-.filter-cap{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+/* 聚合明细表（参考卡片式单元格：蓝色剧名 + 原名 + 标签胶囊） */
+#libTbl{table-layout:fixed;min-width:1120px}
+#libTbl th{background:#f4f7fc;color:#4a5568;font-size:12px;font-weight:700;padding:10px 12px;border-bottom:1px solid #e3e9f2}
+#libTbl td{padding:11px 12px;border-bottom:1px solid #eef2f7;vertical-align:middle;font-size:12px}
+#libTbl tbody tr:nth-child(even) td{background:#fcfdff}
+#libTbl tbody tr:hover td{background:#f5f9ff}
+.lib-title{font-size:13px;font-weight:700;color:var(--accent);line-height:1.45;word-break:break-word;display:inline-flex;align-items:center;gap:5px}
+.lib-title .lib-info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid #c8d3e6;color:#8a96ad;font-size:10px;font-weight:600;cursor:help;flex:0 0 auto}
+.lib-alias-en{font-size:12px;color:#5a6a85;margin-top:3px;line-height:1.45;word-break:break-word}
+.lib-origin{font-size:11px;color:#8a95ab;margin-top:3px;line-height:1.45;word-break:break-word}
+.lib-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.lib-chip{display:inline-block;background:#f1f4f9;border:1px solid #e2e8f1;color:#5a6a85;border-radius:4px;padding:1px 7px;font-size:11px;line-height:1.6}
+.lib-chip.chan{background:#eef3ff;border-color:#d3e0fb;color:#33528f}
+.lib-sub-line{font-size:11px;color:#8a95ab;margin-top:4px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-sub-line b{color:#5a6a85;font-weight:600}
+.lib-meta-main{font-size:12px;color:#33405e;font-weight:600}
+.lib-gd-cell{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.lib-gd-cell .gd{font-size:13px;padding:2px 10px;min-width:36px;text-align:center}
+.lib-gd-cell small{font-size:10px;color:#9aa4b8;line-height:1.4}
+.lib-note{font-size:11px;color:#7a86a3;line-height:1.55;word-break:break-word}
+#libTbl .chg{margin-left:0}
+.chk{font-size:12px;color:#4a5568;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.toggle button{background:transparent;border:none;color:var(--sub);padding:7px 14px;cursor:pointer;font-size:12px}
+.toggle button.on{background:rgba(59,110,245,.12);color:var(--accent);font-weight:600}
+.tag{display:inline-block;background:#eef3ff;border:1px solid #cddcff;color:#33528f;border-radius:6px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0}
+.node{display:inline-block;background:#fdecec;border:1px solid #f3b6b8;color:#c53030;border-radius:6px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--sub);background:#fff}
 /* 评级多选筛选器 */
 .ms-wrap{position:relative;display:inline-block}
-.ms-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;color:var(--txt);cursor:pointer;font-size:13px;min-width:132px;text-align:left;white-space:nowrap;display:inline-flex;align-items:center;justify-content:space-between;gap:8px}
+.ms-btn{height:34px;border:1px solid #dcdfe6;background:#fff;border-radius:6px;padding:0 10px;color:#33405e;cursor:pointer;font-size:13px;min-width:142px;text-align:left;white-space:nowrap;display:inline-flex;align-items:center;justify-content:space-between;gap:8px}
 .ms-btn:hover{border-color:var(--accent)}
 .ms-btn .ms-caret{color:var(--sub);font-size:10px}
 .ms-btn.active{border-color:var(--accent);color:var(--accent);font-weight:600;background:#f0f5ff}
@@ -153,18 +187,6 @@ select:focus,input:focus{border-color:var(--accent)}
 .ms-ft button{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;font-size:12px;cursor:pointer;color:var(--sub)}
 .ms-ft button:hover{border-color:var(--accent);color:var(--accent)}
 .ms-ft button.ms-clear-active{border-color:var(--red);color:var(--red)}
-.chk{font-size:13px;color:var(--sub);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
-td.libname,td.ipcell{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;line-height:1.45}
-#libTbl{min-width:1500px}
-#libTbl td.ipcell{min-width:180px;max-width:260px}
-#libTbl td.libname{min-width:110px;max-width:170px}
-#libTbl th:nth-child(3){min-width:180px}
-.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.toggle button{background:transparent;border:none;color:var(--sub);padding:7px 14px;cursor:pointer;font-size:12px}
-.toggle button.on{background:rgba(59,110,245,.12);color:var(--accent);font-weight:600}
-.tag{display:inline-block;background:#eef3ff;border:1px solid #cddcff;color:#33528f;border-radius:6px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0}
-.node{display:inline-block;background:#fdecec;border:1px solid #f3b6b8;color:#c53030;border-radius:6px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0}
-.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--sub);background:#fff}
 .subttl{font-size:13px;color:var(--txt);margin:14px 0 8px;font-weight:700}
 .foot{margin-top:34px;color:#9aa4b8;font-size:11px;line-height:1.8}
 .hl{color:var(--gold);font-weight:700}
@@ -279,50 +301,36 @@ details .inner{padding:12px 14px}
   <h2 class="page">剧集库</h2>
   <div class="page-desc">全部 <b id="libCount"></b> 部剧（以最新数据文档为准）· 当前筛选显示 <b id="libShown"></b> 部。评级“/”或空 = 未评级，不计入已评级统计。带 <span class="tag">→ 留存</span> 标记的剧可点击跳转到单剧留存分析。<b>鼠标悬停任意一行，可查看 7 日 / 30 日评级对应的数据起止时间段。</b></div>
   <div class="card">
-    <!-- 上线日期筛选器：作为最顶部筛选条件（日历样式参考，字段沿用原「上线日期」） -->
-    <div class="datebar">
-      <div class="datebar-row">
-        <span class="datebar-cap">上线日期</span>
-        <button type="button" id="dateTrigger" class="date-trigger"><span id="dateRangeText">全部日期</span><span class="cal-ico">▦</span></button>
-        <button type="button" id="dateClear" class="date-clear" style="display:none" title="清除日期筛选">清除</button>
-        <span id="dateCount" class="date-count"></span>
-        <span class="datebar-sep"></span>
-        <select id="f_team"><option value="">制作组</option></select>
-        <select id="f_channel"><option value="">频道</option></select>
-        <select id="f_tag1"><option value="">一级标签</option></select>
-        <select id="f_tag2"><option value="">二级标签</option></select>
-        <div id="datePanel" class="date-panel" style="display:none">
-          <div class="dp-right">
-            <div class="dp-head">
-              <button type="button" data-nav="prevY" title="上一年">«</button><button type="button" data-nav="prevM" title="上一月">‹</button>
-              <span id="dpTitle"></span>
-              <button type="button" data-nav="nextM" title="下一月">›</button><button type="button" data-nav="nextY" title="下一年">»</button>
-            </div>
-            <div class="dp-months" id="dpMonths"></div>
-            <div class="dp-legend"><span><i class="lg has"></i>有数据</span><span><i class="lg none"></i>无数据</span><span><i class="lg sel"></i>当前选中</span></div>
-            <div class="dp-foot" id="dpFoot">依次点击起始日 → 截止日，可选任意范围</div>
+    <!-- 统一筛选栏：标签 + 控件 + 搜索/重置（参考图1格式） -->
+    <div class="filter-panel" id="libFilterPanel">
+      <div class="ff"><span class="ff-cap">关键词</span><span class="ff-input-wrap" id="libSearchWrap"><input type="text" class="ff-ctrl" id="libSearch" placeholder="请输入别名 / 剧名 / 小说IP"><span class="ff-clear-ico" id="libSearchClear" title="清空">✕</span></span></div>
+      <div class="ff"><span class="ff-cap">上线日期</span><button type="button" id="dateTrigger" class="date-trigger"><span id="dateRangeText">全部日期</span><span class="cal-ico">▦</span></button><button type="button" id="dateClear" class="date-clear" style="display:none" title="清除日期筛选">清除</button><span id="dateCount" class="date-count"></span></div>
+      <div class="ff"><span class="ff-cap">7日评级</span><div class="ms-wrap"><button type="button" class="ms-btn" id="f_g7"><span class="ms-txt">7日评级：全部</span><span class="ms-caret">▼</span></button><div class="ms-pop" id="f_g7_pop"></div></div></div>
+      <div class="ff"><span class="ff-cap">30日评级</span><div class="ms-wrap"><button type="button" class="ms-btn" id="f_g30"><span class="ms-txt">30日评级：全部</span><span class="ms-caret">▼</span></button><div class="ms-pop" id="f_g30_pop"></div></div></div>
+      <div class="ff"><span class="ff-cap">等级变化</span><select class="ff-ctrl" id="f_chg"><option value="">请选择状态</option><option value="up">↑ 上调</option><option value="down">↓ 下调</option><option value="flat">维持原级</option></select></div>
+      <div class="ff"><span class="ff-cap">评级新鲜度</span><select class="ff-ctrl" id="f_new"><option value="">全部</option><option value="new7">🆕 本周期新出 7 日评级</option><option value="new30">🆕 本周期新出 30 日评级</option></select></div>
+      <div class="ff"><span class="ff-cap">制作组</span><select class="ff-ctrl" id="f_team"><option value="">请选择制作组</option></select></div>
+      <div class="ff"><span class="ff-cap">频道</span><select class="ff-ctrl" id="f_channel"><option value="">请选择频道</option></select></div>
+      <div class="ff"><span class="ff-cap">一级标签</span><select class="ff-ctrl" id="f_tag1"><option value="">请选择一级标签</option></select></div>
+      <div class="ff"><span class="ff-cap">二级标签</span><select class="ff-ctrl" id="f_tag2"><option value="">请选择二级标签</option></select></div>
+      <label class="chk"><input type="checkbox" id="f_ret"> 仅看有逐集留存</label>
+      <div class="ff-actions">
+        <button type="button" id="f_search" class="ff-btn ff-btn-search">🔍 搜索</button>
+        <button type="button" id="f_reset" class="ff-btn ff-btn-reset">↺ 重置</button>
+        <button type="button" id="f_export" class="ff-btn ff-btn-export">⬇ 导出</button>
+      </div>
+      <div id="datePanel" class="date-panel" style="display:none">
+        <div class="dp-right">
+          <div class="dp-head">
+            <button type="button" data-nav="prevY" title="上一年">«</button><button type="button" data-nav="prevM" title="上一月">‹</button>
+            <span id="dpTitle"></span>
+            <button type="button" data-nav="nextM" title="下一月">›</button><button type="button" data-nav="nextY" title="下一年">»</button>
           </div>
+          <div class="dp-months" id="dpMonths"></div>
+          <div class="dp-legend"><span><i class="lg has"></i>有数据</span><span><i class="lg none"></i>无数据</span><span><i class="lg sel"></i>当前选中</span></div>
+          <div class="dp-foot" id="dpFoot">依次点击起始日 → 截止日，可选任意范围</div>
         </div>
       </div>
-    </div>
-
-    <!-- 搜索 + 操作 -->
-    <div class="libtoolbar">
-      <input type="text" id="libSearch" placeholder="搜索内部别名 / 英文剧名 / 小说IP…">
-      <div class="libactions">
-        <button type="button" id="f_reset" class="btn-ghost">重置筛选</button>
-        <button type="button" id="f_export" class="btn-primary">⬇ 导出 CSV</button>
-      </div>
-    </div>
-
-    <!-- 筛选下拉组 -->
-    <div class="libfilters">
-      <span class="filter-cap">筛选</span>
-      <div class="ms-wrap"><button type="button" class="ms-btn" id="f_g7"><span class="ms-txt">7日评级：全部</span><span class="ms-caret">▼</span></button><div class="ms-pop" id="f_g7_pop"></div></div>
-      <div class="ms-wrap"><button type="button" class="ms-btn" id="f_g30"><span class="ms-txt">30日评级：全部</span><span class="ms-caret">▼</span></button><div class="ms-pop" id="f_g30_pop"></div></div>
-      <select id="f_chg"><option value="">等级变化：全部</option><option value="up">↑ 上调</option><option value="down">↓ 下调</option><option value="flat">维持原级</option></select>
-      <select id="f_new"><option value="">评级新鲜度：全部</option><option value="new7">🆕 本周期新出 7 日评级</option><option value="new30">🆕 本周期新出 30 日评级</option></select>
-      <label class="chk"><input type="checkbox" id="f_ret"> 仅看有逐集留存的剧</label>
     </div>
     <div class="tblbox" style="max-height:none"><table id="libTbl"></table></div>
   </div>
@@ -776,27 +784,43 @@ function renderEp(){
       return true;
     });
     $("#libShown").textContent=rows.length+ups.length;
-    $("#libTbl").innerHTML=`<thead><tr><th>内部别名</th><th>英文剧名</th><th>小说 IP</th><th>上线日期</th><th>集数</th><th>时长</th><th>付费卡点</th><th>制作组</th><th>实际工期</th><th>7日评级</th><th>30日评级</th><th>变化</th><th>频道</th><th>一级标签</th><th>二级标签</th><th>备注</th></tr></thead><tbody>`+
+    $("#libTbl").innerHTML=`<colgroup><col style="width:28%"><col style="width:12%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:8%"><col style="width:13%"></colgroup><thead><tr><th>剧目信息</th><th>上线 / 规格</th><th>制作信息</th><th>7日评级</th><th>30日评级</th><th>变化</th><th>备注</th></tr></thead><tbody>`+
       rows.map(x=>{
         const inRet=!!D.ret[x.alias];
         const chg=x.g7&&x.g30?(x.g7===x.g30?`<span class="chg flat">维持</span>`:((gradeRank(x.g30)<gradeRank(x.g7))?`<span class="chg down">↓ 下调</span>`:`<span class="chg up">↑ 上调</span>`)):"";
         const ipT=esc(x.ip)||"—";
         const tip=(`7日评级时间段：${period7(x)}\n30日评级时间段：${period30(x)}\n制作组：${x.team||"—"} · 实际工期：${x.workDays!=null?x.workDays+" 天":"—"}${x.note?`\n备注：${esc(x.note)}`:""}`).replace(/"/g,"&quot;");
+        const chips=[x.channel?`<span class="lib-chip chan">${esc(x.channel)}</span>`:"",x.tag1?`<span class="lib-chip">${esc(x.tag1)}</span>`:"",x.tag2?`<span class="lib-chip">${esc(x.tag2)}</span>`:""].join("");
         return `<tr title="${tip}" ${inRet?`data-drama="${x.alias}" style="cursor:pointer"`:""}>
-        <td class="libname" style="min-width:96px"><b>${esc(x.alias)}</b>${inRet?` <span class="tag">→ 留存</span>`:""}</td><td style="font-size:12px;min-width:120px">${esc(x.name)}</td><td class="ipcell" title="${ipT}">${ipT}</td><td class="nw">${x.launch||"—"}</td><td class="nw">${esc(x.eps)||"—"}</td><td class="nw">${x.dur?esc(x.dur)+"分":"—"}</td>
-        <td style="white-space:pre-line;font-size:12px;min-width:96px">${esc(x.paywall)||"—"}</td>
-        <td style="font-size:12px;min-width:90px">${esc(x.team)||"—"}</td><td class="nw">${x.workDays!=null?x.workDays+" 天":"—"}</td>
-        <td class="nw" title="7日评级数据区间：${period7(x)}">${x.g7?`<span class="gd ${x.g7}">${x.g7}</span>`:`<span class="gd N">/</span>`}</td>
-        <td class="nw" title="30日评级数据区间：${period30(x)}">${x.g30?`<span class="gd ${x.g30}">${x.g30}</span>`:"—"}</td><td class="nw">${chg}</td><td class="nw" style="font-size:11px">${esc(x.channel)||"—"}</td><td class="nw" style="font-size:11px">${esc(x.tag1)||"—"}</td><td class="nw" style="font-size:11px">${esc(x.tag2)||"—"}</td><td style="font-size:11px;color:var(--sub)">${esc(x.note)}</td></tr>`;
+        <td>
+          <div class="lib-title">${esc(x.alias)}${inRet?` <span class="tag">→ 留存</span>`:""}<span class="lib-info" title="${tip}">i</span></div>
+          <div class="lib-alias-en">${esc(x.name)||"—"}</div>
+          <div class="lib-origin">原名：${ipT}</div>
+          ${chips?`<div class="lib-chips">${chips}</div>`:""}
+        </td>
+        <td><div class="lib-meta-main">${x.launch||"—"}</div><div class="lib-sub-line">集数 <b>${esc(x.eps)||"—"}</b> · 时长 <b>${x.dur?esc(x.dur)+"分":"—"}</b></div><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">卡点 <b>${esc(x.paywall)||"—"}</b></div></td>
+        <td><div class="lib-meta-main">${esc(x.team)||"—"}</div><div class="lib-sub-line">实际工期 <b>${x.workDays!=null?x.workDays+" 天":"—"}</b></div></td>
+        <td title="7日评级数据区间：${period7(x)}"><div class="lib-gd-cell">${x.g7?`<span class="gd ${x.g7}">${x.g7}</span>`:`<span class="gd N">/</span>`}<small>${esc(period7(x))}</small></div></td>
+        <td title="30日评级数据区间：${period30(x)}"><div class="lib-gd-cell">${x.g30?`<span class="gd ${x.g30}">${x.g30}</span>`:"—"}<small>${esc(period30(x))}</small></div></td>
+        <td class="nw">${chg}</td>
+        <td><div class="lib-note">${esc(x.note)||"—"}</div></td></tr>`;
       }).join("")+
       ups.map(x=>{
         const tip=(`即将上线 / 刚上线待评级：${x.launch||"—"}\n上线后进入 7 日观察窗口，评级出炉后自动计入本表`).replace(/"/g,"&quot;");
+        const chips=[x.channel?`<span class="lib-chip chan">${esc(x.channel)}</span>`:"",x.tag1?`<span class="lib-chip">${esc(x.tag1)}</span>`:"",x.tag2?`<span class="lib-chip">${esc(x.tag2)}</span>`:""].join("");
         return `<tr title="${tip}">
-        <td class="libname" style="min-width:96px"><b>${esc(x.alias)}</b> <span class="tag" style="color:var(--gold)">🚀 即将上线</span></td><td style="font-size:12px;min-width:120px">${esc(x.name)}</td><td class="ipcell" title="${esc(x.ip)||"—"}">${esc(x.ip)||"—"}</td><td class="nw">${x.launch||"—"}</td><td class="nw">${esc(x.eps)||"—"}</td><td class="nw">${x.dur?esc(x.dur)+"分":"—"}</td>
-        <td style="white-space:pre-line;font-size:12px;min-width:96px">${esc(x.paywall)||"—"}</td>
-        <td style="font-size:12px;min-width:90px">${esc(x.team)||"—"}</td><td class="nw">${x.workDays!=null?x.workDays+" 天":"—"}</td>
-        <td class="nw" title="尚未进入评级"><span class="gd N">待评级</span></td>
-        <td class="nw">—</td><td class="nw"></td><td class="nw" style="font-size:11px">${esc(x.channel)||"—"}</td><td class="nw" style="font-size:11px">${esc(x.tag1)||"—"}</td><td class="nw" style="font-size:11px">${esc(x.tag2)||"—"}</td><td style="font-size:11px;color:var(--sub)">评级未出，上线后按「总消耗 + 累计 ROI」判定</td></tr>`;
+        <td>
+          <div class="lib-title">${esc(x.alias)} <span class="tag" style="color:var(--gold)">🚀 即将上线</span><span class="lib-info" title="${tip}">i</span></div>
+          <div class="lib-alias-en">${esc(x.name)||"—"}</div>
+          <div class="lib-origin">原名：${esc(x.ip)||"—"}</div>
+          ${chips?`<div class="lib-chips">${chips}</div>`:""}
+        </td>
+        <td><div class="lib-meta-main">${x.launch||"—"}</div><div class="lib-sub-line">集数 <b>${esc(x.eps)||"—"}</b> · 时长 <b>${x.dur?esc(x.dur)+"分":"—"}</b></div><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">卡点 <b>${esc(x.paywall)||"—"}</b></div></td>
+        <td><div class="lib-meta-main">${esc(x.team)||"—"}</div><div class="lib-sub-line">实际工期 <b>${x.workDays!=null?x.workDays+" 天":"—"}</b></div></td>
+        <td title="尚未进入评级"><div class="lib-gd-cell"><span class="gd N">待评级</span><small>尚未进入评级</small></div></td>
+        <td><div class="lib-gd-cell">—<small>未出炉</small></div></td>
+        <td class="nw"></td>
+        <td><div class="lib-note">评级未出，上线后按「总消耗 + 累计 ROI」判定</div></td></tr>`;
       }).join("")+`</tbody>`;
   }
   render();
@@ -842,7 +866,9 @@ function renderEp(){
   }
   const ms7=buildMulti("f_g7","g7","未评级"), ms30=buildMulti("f_g30","g30","未出炉");
   document.addEventListener("click",()=>{ms7.pop.classList.remove("open");ms30.pop.classList.remove("open");});
-  $("#libSearch").addEventListener("input",e=>{F.kw=e.target.value.trim();render();});
+  $("#libSearch").addEventListener("input",e=>{F.kw=e.target.value.trim();$("#libSearchWrap").classList.toggle("has-val",!!e.target.value);render();});
+  $("#libSearchClear").addEventListener("click",e=>{e.stopPropagation();$("#libSearch").value="";F.kw="";$("#libSearchWrap").classList.remove("has-val");render();});
+  $("#f_search").addEventListener("click",e=>{e.stopPropagation();ms7.pop.classList.remove("open");ms30.pop.classList.remove("open");$("#datePanel").style.display="none";render();});
   $("#f_chg").addEventListener("change",e=>{F.chg=e.target.value;render();});
   $("#f_new").addEventListener("change",e=>{F.new=e.target.value;render();});
   $("#f_team").addEventListener("change",e=>{F.team=e.target.value;render();});
@@ -867,6 +893,7 @@ function renderEp(){
     $("#dateRangeText").textContent=(a&&b)?`${a} ~ ${b}`:(a?`${a} 起`:(b?`截止 ${b}`:"全部日期"));
     $("#dateCount").textContent=(a||b)?`含 ${dayCount(a,b)} 个上线日`:"";
     $("#dateClear").style.display=(a||b)?"inline-flex":"none";
+    $("#dateTrigger").classList.toggle("chosen",!!(a||b));
     pickStart=null;renderCal();render();
   }
 
@@ -919,8 +946,8 @@ function renderEp(){
   renderCal();
 
   $("#f_reset").addEventListener("click",()=>{
-    Object.assign(F,{kw:"",g7:"",g30:"",chg:"",new:"",team:"",channel:"",tag1:"",tag2:"",d1:"",d2:"",retOnly:false});
-    $("#libSearch").value="";ms7.boxes().forEach(b=>b.checked=false);ms7.sync();ms30.boxes().forEach(b=>b.checked=false);ms30.sync();$("#f_chg").value="";$("#f_new").value="";$("#f_team").value="";$("#f_channel").value="";$("#f_tag1").value="";$("#f_tag2").value="";$("#f_ret").checked=false;
+    Object.assign(F,{kw:"",g7:[],g30:[],chg:"",new:"",team:"",channel:"",tag1:"",tag2:"",d1:"",d2:"",retOnly:false});
+    $("#libSearch").value="";$("#libSearchWrap").classList.remove("has-val");ms7.boxes().forEach(b=>b.checked=false);ms7.sync();ms30.boxes().forEach(b=>b.checked=false);ms30.sync();$("#f_chg").value="";$("#f_new").value="";$("#f_team").value="";$("#f_channel").value="";$("#f_tag1").value="";$("#f_tag2").value="";$("#f_ret").checked=false;
     applyRange("","");
   });
   /* 导出 CSV（当前筛选结果，含全部列） */
