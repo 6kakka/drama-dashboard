@@ -141,7 +141,7 @@ input.ff-ctrl{min-width:190px}
 .lg.sel{border:2px solid #f5a623;background:#fff6e8}
 .dp-foot{text-align:right;font-size:12px;color:var(--sub);margin-top:6px}
 /* 聚合明细表（参考卡片式单元格：蓝色剧名 + 原名 + 标签胶囊） */
-#libTbl{table-layout:fixed;min-width:1120px}
+#libTbl{table-layout:fixed;min-width:1500px}
 #libTbl th{background:#f4f7fc;color:#4a5568;font-size:12px;font-weight:700;padding:10px 12px;border-bottom:1px solid #e3e9f2}
 #libTbl td{padding:11px 12px;border-bottom:1px solid #eef2f7;vertical-align:middle;font-size:12px}
 #libTbl tbody tr:nth-child(even) td{background:#fcfdff}
@@ -784,7 +784,7 @@ function renderEp(){
       return true;
     });
     $("#libShown").textContent=rows.length+ups.length;
-    $("#libTbl").innerHTML=`<colgroup><col style="width:28%"><col style="width:12%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:8%"><col style="width:13%"></colgroup><thead><tr><th>剧目信息</th><th>上线 / 规格</th><th>制作信息</th><th>7日评级</th><th>30日评级</th><th>变化</th><th>备注</th></tr></thead><tbody>`+
+    $("#libTbl").innerHTML=`<colgroup><col style="width:20%"><col style="width:8%"><col style="width:5%"><col style="width:6%"><col style="width:11%"><col style="width:10%"><col style="width:7%"><col style="width:10%"><col style="width:10%"><col style="width:5%"><col style="width:8%"></colgroup><thead><tr><th>剧目信息</th><th>上线日期</th><th>集数</th><th>时长</th><th>付费卡点</th><th>制作组</th><th>实际工期</th><th>7日评级</th><th>30日评级</th><th>变化</th><th>备注</th></tr></thead><tbody>`+
       rows.map(x=>{
         const inRet=!!D.ret[x.alias];
         const chg=x.g7&&x.g30?(x.g7===x.g30?`<span class="chg flat">维持</span>`:((gradeRank(x.g30)<gradeRank(x.g7))?`<span class="chg down">↓ 下调</span>`:`<span class="chg up">↑ 上调</span>`)):"";
@@ -798,8 +798,12 @@ function renderEp(){
           <div class="lib-origin">原名：${ipT}</div>
           ${chips?`<div class="lib-chips">${chips}</div>`:""}
         </td>
-        <td><div class="lib-meta-main">${x.launch||"—"}</div><div class="lib-sub-line">集数 <b>${esc(x.eps)||"—"}</b> · 时长 <b>${x.dur?esc(x.dur)+"分":"—"}</b></div><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">卡点 <b>${esc(x.paywall)||"—"}</b></div></td>
-        <td><div class="lib-meta-main">${esc(x.team)||"—"}</div><div class="lib-sub-line">实际工期 <b>${x.workDays!=null?x.workDays+" 天":"—"}</b></div></td>
+        <td class="nw">${x.launch||"—"}</td>
+        <td class="nw">${esc(x.eps)||"—"}</td>
+        <td class="nw">${x.dur?esc(x.dur)+"分":"—"}</td>
+        <td><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">${esc(x.paywall)||"—"}</div></td>
+        <td>${esc(x.team)||"—"}</td>
+        <td class="nw">${x.workDays!=null?x.workDays+" 天":"—"}</td>
         <td title="7日评级数据区间：${period7(x)}"><div class="lib-gd-cell">${x.g7?`<span class="gd ${x.g7}">${x.g7}</span>`:`<span class="gd N">/</span>`}<small>${esc(period7(x))}</small></div></td>
         <td title="30日评级数据区间：${period30(x)}"><div class="lib-gd-cell">${x.g30?`<span class="gd ${x.g30}">${x.g30}</span>`:"—"}<small>${esc(period30(x))}</small></div></td>
         <td class="nw">${chg}</td>
@@ -815,8 +819,12 @@ function renderEp(){
           <div class="lib-origin">原名：${esc(x.ip)||"—"}</div>
           ${chips?`<div class="lib-chips">${chips}</div>`:""}
         </td>
-        <td><div class="lib-meta-main">${x.launch||"—"}</div><div class="lib-sub-line">集数 <b>${esc(x.eps)||"—"}</b> · 时长 <b>${x.dur?esc(x.dur)+"分":"—"}</b></div><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">卡点 <b>${esc(x.paywall)||"—"}</b></div></td>
-        <td><div class="lib-meta-main">${esc(x.team)||"—"}</div><div class="lib-sub-line">实际工期 <b>${x.workDays!=null?x.workDays+" 天":"—"}</b></div></td>
+        <td class="nw">${x.launch||"—"}</td>
+        <td class="nw">${esc(x.eps)||"—"}</td>
+        <td class="nw">${x.dur?esc(x.dur)+"分":"—"}</td>
+        <td><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">${esc(x.paywall)||"—"}</div></td>
+        <td>${esc(x.team)||"—"}</td>
+        <td class="nw">${x.workDays!=null?x.workDays+" 天":"—"}</td>
         <td title="尚未进入评级"><div class="lib-gd-cell"><span class="gd N">待评级</span><small>尚未进入评级</small></div></td>
         <td><div class="lib-gd-cell">—<small>未出炉</small></div></td>
         <td class="nw"></td>
