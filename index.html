@@ -7,13 +7,13 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b6ef5'/%3E%3Cstop offset='1' stop-color='%2322b8d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M26 17 L47 29.5 L26 42 Z' fill='%23fff'/%3E%3Cline x1='14' y1='51' x2='50' y2='51' stroke='%23fff' stroke-width='3' opacity='.35' stroke-linecap='round'/%3E%3Cpath d='M14 51 H36' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='51' r='3.5' fill='%23ffd75e'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f4f6fb; --card:#ffffff; --line:#e5e9f2; --txt:#1f2a44; --sub:#6b7690;
-  --accent:#3b6ef5; --accent2:#22b8d4; --gold:#e8a020; --green:#18a55f; --red:#e5484d; --purple:#8b5cf6;
+  --bg:#eef2f9; --card:#ffffff; --line:#d6deec; --txt:#141e33; --sub:#46536e;
+  --accent:#2f63e6; --accent2:#159fb9; --gold:#c97c00; --green:#0d8a4e; --red:#cf3036; --purple:#7c4ddb;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;font-size:14px}
 /* ===== 左侧导航 ===== */
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:216px;background:#fff;border-right:1px solid var(--line);
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:232px;background:#fff;border-right:1px solid var(--line);
   display:flex;flex-direction:column;padding:22px 14px;z-index:50;overflow-y:auto}
 .logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:.5px;padding:0 8px 4px;
   background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -27,7 +27,7 @@ body{background:var(--bg);color:var(--txt);font-family:"PingFang SC","Microsoft 
 .side-note{margin-top:auto;color:#98a2b8;font-size:11px;line-height:1.7;padding:10px}
 .side-badge{display:inline-flex;align-items:center;gap:5px;background:#fff7ed;border:1px solid #fed7aa;color:#c2610c;border-radius:999px;padding:3px 9px;font-size:11px;margin:0 10px 8px}
 /* ===== 主区 ===== */
-.main{margin-left:216px;padding:26px 30px 60px;max-width:1420px}
+.main{margin-left:232px;padding:26px 30px 60px;max-width:1420px}
 section.tab{display:none}
 section.tab.on{display:block;animation:fade .25s}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
@@ -97,8 +97,8 @@ select:focus,input:focus{border-color:var(--accent)}
 .chk-pill{cursor:pointer;user-select:none}
 .chk-pill input{margin:0;cursor:pointer}
 select.pill-ctrl{cursor:pointer;min-width:0;max-width:210px;padding-right:12px}
-input.pill-ctrl{min-width:250px}
-input.pill-ctrl::placeholder{color:#a3adbe}
+input.pill-ctrl{min-width:290px}
+input.pill-ctrl::placeholder{color:#66738e}
 .ff-input-wrap{position:relative;display:inline-flex;align-items:center}
 .ff-input-wrap input{padding-right:28px}
 .ff-clear-ico{position:absolute;right:10px;color:#b4bccd;cursor:pointer;font-size:13px;line-height:1;display:none;user-select:none}
@@ -204,6 +204,72 @@ details .inner{padding:12px 14px}
   .side-note{display:none}.main{margin-left:0;padding:18px 14px 50px}
   .logo-sub{border:none;padding-bottom:0;margin:0}
 }
+/* ===== 可读性增强：整体放大字体、加深文字颜色 ===== */
+body{font-size:16px}
+.logo{font-size:17px}
+.logo-sub{font-size:13px;color:var(--sub)}
+.nav-item{font-size:16px;color:#33405e}
+.nav-item:hover,.nav-item.on{color:var(--accent)}
+.side-note{font-size:12px;color:#5b6885}
+.side-badge{font-size:12px}
+h2.page{font-size:25px}
+.page-desc{font-size:15px;color:var(--sub)}
+.kpi .v{font-size:32px}
+.kpi .v small{font-size:15px}
+.kpi .l{font-size:14px;color:var(--sub)}
+.card h3{font-size:18px}
+.desc{font-size:14px;color:var(--sub)}
+table{font-size:15px}
+th{font-size:14px;color:#2c3a58;font-weight:700}
+td{font-size:15px;color:#1f2a44;padding:10px 12px}
+td.ipcell{font-size:14px;color:#46536e}
+.gd{font-size:14px;min-width:30px;padding:2px 9px}
+.chg{font-size:13px;padding:2px 8px}
+.note,.calc-box{font-size:15px}
+.insight{font-size:15px;color:#1f2a44}
+select,input[type=text]{font-size:15px}
+.pill-ctrl,.ms-btn,.date-trigger,.ff-ctrl{font-size:14px;color:#2c3a58;height:38px}
+.pill-ctrl,.date-trigger,.ms-btn{border-radius:19px}
+.pill-ctrl:hover,.date-trigger:hover,.ms-btn:hover{color:#1f2a44}
+.ff-btn{height:38px;font-size:15px}
+.chk{font-size:14px;color:#33405e}
+.toggle button{font-size:14px}
+.tag,.node,.pill{font-size:13px}
+.subttl{font-size:16px}
+.foot{font-size:12px;color:#5b6885}
+details summary{font-size:15px;color:var(--sub)}
+.blockquote{font-size:15px;color:#2c3a58}
+.watch-card .t{font-size:15px}
+.watch-card .d{font-size:14px;color:var(--sub)}
+.ms-group-hd,.ms-group-hd .ms-all{font-size:13px}
+.ms-opt{font-size:14px;color:#1f2a44}
+.ms-ft button{font-size:13px;color:#33405e}
+.dp-wd,.dp-legend{font-size:12px;color:#46536e}
+.dp-cell,.dp-month .mt{font-size:13px}
+.dp-foot{font-size:13px;color:var(--sub)}
+#libTbl th{font-size:14px;color:#2c3a58}
+#libTbl td{font-size:14px;color:#1f2a44}
+.lib-title{font-size:15px}
+.lib-title .lib-info{font-size:11px;color:var(--sub);border-color:#a9b6cd}
+.lib-alias-en{font-size:14px;color:#3b4863}
+.lib-origin{font-size:13px;color:#46536e}
+.lib-chip{font-size:13px;color:#2f3c58}
+.lib-sub-line{font-size:13px;color:#46536e}
+.lib-sub-line b{color:#1f2a44}
+.lib-meta-main{font-size:14px;color:#1f2a44}
+.lib-gd-cell .gd{font-size:15px}
+.lib-gd-cell small{font-size:12px;color:#46536e;white-space:nowrap}
+.lib-note{font-size:13px;color:#46536e}
+/* ===== 付费卡点：纵向时间轴，只保留关键信息 ===== */
+.pw-list{display:flex;flex-direction:column;gap:6px;padding-left:1px}
+.pw-item{display:flex;align-items:center;gap:6px;position:relative;line-height:1.3;white-space:nowrap}
+.pw-item:before{content:"";position:absolute;left:5px;top:15px;bottom:-9px;width:1px;background:#cbd5e6}
+.pw-item:last-child:before{display:none}
+.pw-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;background:#fff;border:2px solid #96a5c0;box-shadow:0 0 0 2px #fff;position:relative;z-index:1}
+.pw-item.first .pw-dot{background:var(--gold);border-color:var(--gold)}
+.pw-k{color:#8a5a00;font-size:13px;font-weight:600}
+.pw-n{color:#141e33;font-size:16px;font-weight:800}
+.pw-u{color:#3b4863;font-size:13px}
 </style>
 </head>
 <body>
@@ -327,7 +393,7 @@ details .inner{padding:12px 14px}
           </div>
           <div class="dp-months" id="dpMonths"></div>
           <div class="dp-legend"><span><i class="lg has"></i>有数据</span><span><i class="lg none"></i>无数据</span><span><i class="lg sel"></i>当前选中</span></div>
-          <div class="dp-foot"><span id="dpFoot">依次点击起始日 → 截止日，可选任意范围</span><button type="button" id="dpClear" style="margin-left:10px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;color:var(--sub);font-size:11px">清除日期</button></div>
+          <div class="dp-foot"><span id="dpFoot">依次点击起始日 → 截止日，可选任意范围</span><button type="button" id="dpClear" style="margin-left:10px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;color:var(--sub);font-size:13px">清除日期</button></div>
         </div>
       </div>
     </div>
@@ -343,7 +409,7 @@ details .inner{padding:12px 14px}
     <div id="cmpPanelA"></div>
     <div id="cmpPanelB"></div>
   </div>
-  <div class="card" style="margin-top:14px"><h3>核心指标对比 <span style="font-weight:400;font-size:12px;color:var(--sub)">🏆 绿色 = 占优方 · ⚖ = 持平</span></h3>
+  <div class="card" style="margin-top:14px"><h3>核心指标对比 <span style="font-weight:400;font-size:14px;color:var(--sub)">🏆 绿色 = 占优方 · ⚖ = 持平</span></h3>
     <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start;margin-top:8px">
       <div style="overflow:auto"><table id="cmpKpi" style="width:100%"></table></div>
       <div id="cmpSummary"></div>
@@ -500,7 +566,7 @@ const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/86400000);
 })();
 
 /* ============ 图表 ============ */
-const light={backgroundColor:"transparent",textStyle:{color:"#6b7690"}};
+const light={backgroundColor:"transparent",textStyle:{color:"#33405e",fontSize:14}};
 const charts={};
 function mk(id,opt){try{const c=echarts.init($("#"+id));c.setOption(Object.assign({},light,opt));charts[id]=c;return c}catch(e){console.warn("图表渲染跳过",id,e.message);return null}}
 window.addEventListener("resize",()=>Object.values(charts).forEach(c=>c.resize()));
@@ -540,7 +606,7 @@ mk("c_chg",{tooltip:{trigger:"item",formatter:"{b}：{c} 部"},
     h+="</tr></thead><tbody>";
     (blk.rows||[]).forEach(r=>{
       h+="<tr>";
-      r.forEach((v,i)=>{h+= i===0?`<td><span class="gd ${esc(v)}">${esc(v)}</span></td>`:`<td style="font-size:12px">${esc(v)}</td>`;});
+      r.forEach((v,i)=>{h+= i===0?`<td><span class="gd ${esc(v)}">${esc(v)}</span></td>`:`<td style="font-size:14px">${esc(v)}</td>`;});
       h+="</tr>";
     });
     return h+"</tbody></table></div>";
@@ -564,7 +630,7 @@ mk("c_chg",{tooltip:{trigger:"item",formatter:"{b}：{c} 部"},
     series:[{type:"sankey",data:ord.map(g=>({name:g,itemStyle:{color:gc[g]}})),links,nodeGap:12,nodeWidth:16,label:{color:"#1f2a44",fontSize:12,fontWeight:700},emphasis:{focus:"adjacency"}}]});
   $("#transTbl").innerHTML=`<thead><tr><th>内部别名</th><th>英文剧名</th><th>7日</th><th>30日</th><th>变化</th></tr></thead><tbody>`+
     D.trans.map(t=>{const up=gradeRank(t.to)>gradeRank(t.from);
-      return `<tr><td>${esc(t.alias)}</td><td style="font-size:12px">${esc(t.name)}</td><td><span class="${gdCls(t.from)}">${t.from}</span></td><td><span class="${gdCls(t.to)}">${t.to}</span></td><td><span class="chg ${up?"up":"down"}">${up?"↑ 上调":"↓ 下调"}</span></td></tr>`;}).join("")+`</tbody>`;
+      return `<tr><td>${esc(t.alias)}</td><td style="font-size:14px">${esc(t.name)}</td><td><span class="${gdCls(t.from)}">${t.from}</span></td><td><span class="${gdCls(t.to)}">${t.to}</span></td><td><span class="chg ${up?"up":"down"}">${up?"↑ 上调":"↓ 下调"}</span></td></tr>`;}).join("")+`</tbody>`;
 })();
 
 /* ============ 单剧留存分析 ============ */
@@ -640,7 +706,7 @@ function analyzeDrama(alias){
       s.name==="免费前期"?"缩短背景铺垫，尽早建立核心矛盾，强化前两集承接":
       s.name==="免费后期"?"为一卡埋足悬念，确保卡点前有强付费动机":
       flvl==="偏弱 ⚠"?"逐集检查本段冲突密度与结尾钩子，拆解高完播集的机制":"维持当前节奏，持续升级人物关系与核心矛盾";
-    const row=`<tr${s.pay?' style="background:#fffaf0"':''}><td><b>${s.name}</b>${s.pay?' <span class="tag">卡点</span>':""}</td><td>第 ${s.a}${s.b!==s.a?"—"+s.b:""} 集</td><td>${rel==null?"—":rel+"/100"}</td><td><b>${lvl}</b> ${trend}</td><td>${flvl}</td><td style="font-size:12px">${find}</td><td style="font-size:12px;color:var(--sub)">${advise}</td></tr>`;
+    const row=`<tr${s.pay?' style="background:#fffaf0"':''}><td><b>${s.name}</b>${s.pay?' <span class="tag">卡点</span>':""}</td><td>第 ${s.a}${s.b!==s.a?"—"+s.b:""} 集</td><td>${rel==null?"—":rel+"/100"}</td><td><b>${lvl}</b> ${trend}</td><td>${flvl}</td><td style="font-size:14px">${find}</td><td style="font-size:14px;color:var(--sub)">${advise}</td></tr>`;
     prev=rel!=null?rel:prev;
     return row;
   }).join("");
@@ -753,6 +819,37 @@ function renderEp(){
   };
   const period7=x=>x.g7?`${x.launch7||x.launch||"?"} ~ ${x.until7||"?"}`:"未评级";
   const period30=x=>x.g30&&x.g30!=="/"?`${x.launch||"?"} ~ ${x.until||"?"}`:"未出炉";
+  // 付费卡点：解析为纵向时间轴，只保留「一卡/二卡/三卡 + 集数」，悬停看原文
+  const PW_CN={一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
+  const pwCnNum=s=>{
+    if(s==="十")return 10;
+    if(s.includes("十")){const p=s.split("十");return (PW_CN[p[0]]||1)*10+(p[1]?PW_CN[p[1]]||0:0);}
+    return PW_CN[s]||0;
+  };
+  function paywallHtml(raw){
+    const s=String(raw||"").trim();
+    if(!s)return `<span style="color:#7a86a3">—</span>`;
+    const labels=["一卡","二卡","三卡","四卡","五卡"],items=[];
+    s.split(/[;；、\n]+/).forEach((part,i)=>{
+      part=part.trim(); if(!part)return;
+      const km=part.match(/([一二三四五])卡/);
+      const label=km?km[0]:(labels[i]||("卡"+(i+1)));
+      let n="";
+      const fm=part.match(/付\s*(\d+)/);
+      if(fm)n=fm[1];
+      else{
+        const nm=part.match(/(\d+)\s*集/)||part.match(/(\d+)/);
+        if(nm)n=nm[1];
+        else{
+          const cm=part.replace(label,"").match(/([一二三四五六七八九十]+)\s*(?:集|尾|末)?/);
+          if(cm&&pwCnNum(cm[1]))n=String(pwCnNum(cm[1]));
+        }
+      }
+      if(n)items.push({label,n});
+    });
+    if(!items.length)return esc(s);
+    return `<div class="pw-list">${items.map((it,j)=>`<div class="pw-item${j===0?" first":""}"><i class="pw-dot"></i><span class="pw-k">${it.label}</span><b class="pw-n">${it.n}</b><span class="pw-u">集结尾</span></div>`).join("")}</div>`;
+  }
   function matchLib(x){ // 剧集库筛选（对比模块也复用该逻辑）
     if(F.kw&&!(x.alias.includes(F.kw)||x.name.toLowerCase().includes(F.kw.toLowerCase())||(x.ip||"").includes(F.kw)))return false;
     if(F.g7.length&&!gradeMultiMatch(x.g7,F.g7))return false;
@@ -785,7 +882,7 @@ function renderEp(){
       return true;
     });
     $("#libShown").textContent=rows.length+ups.length;
-    $("#libTbl").innerHTML=`<colgroup><col style="width:20%"><col style="width:8%"><col style="width:5%"><col style="width:6%"><col style="width:11%"><col style="width:10%"><col style="width:7%"><col style="width:10%"><col style="width:10%"><col style="width:5%"><col style="width:8%"></colgroup><thead><tr><th>剧目信息</th><th>上线日期</th><th>集数</th><th>时长</th><th>付费卡点</th><th>制作组</th><th>实际工期</th><th>7日评级</th><th>30日评级</th><th>变化</th><th>备注</th></tr></thead><tbody>`+
+    $("#libTbl").innerHTML=`<colgroup><col style="width:18%"><col style="width:7%"><col style="width:5%"><col style="width:5%"><col style="width:11%"><col style="width:9%"><col style="width:7%"><col style="width:12%"><col style="width:12%"><col style="width:5%"><col style="width:9%"></colgroup><thead><tr><th>剧目信息</th><th>上线日期</th><th>集数</th><th>时长</th><th>付费卡点</th><th>制作组</th><th>实际工期</th><th>7日评级</th><th>30日评级</th><th>变化</th><th>备注</th></tr></thead><tbody>`+
       rows.map(x=>{
         const inRet=!!D.ret[x.alias];
         const chg=x.g7&&x.g30?(x.g7===x.g30?`<span class="chg flat">维持</span>`:((gradeRank(x.g30)<gradeRank(x.g7))?`<span class="chg down">↓ 下调</span>`:`<span class="chg up">↑ 上调</span>`)):"";
@@ -802,7 +899,7 @@ function renderEp(){
         <td class="nw">${x.launch||"—"}</td>
         <td class="nw">${esc(x.eps)||"—"}</td>
         <td class="nw">${x.dur?esc(x.dur)+"分":"—"}</td>
-        <td><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">${esc(x.paywall)||"—"}</div></td>
+        <td title="付费卡点：${esc(x.paywall)||"—"}">${paywallHtml(x.paywall)}</td>
         <td>${esc(x.team)||"—"}</td>
         <td class="nw">${x.workDays!=null?x.workDays+" 天":"—"}</td>
         <td title="7日评级数据区间：${period7(x)}"><div class="lib-gd-cell">${x.g7?`<span class="gd ${x.g7}">${x.g7}</span>`:`<span class="gd N">/</span>`}<small>${esc(period7(x))}</small></div></td>
@@ -823,7 +920,7 @@ function renderEp(){
         <td class="nw">${x.launch||"—"}</td>
         <td class="nw">${esc(x.eps)||"—"}</td>
         <td class="nw">${x.dur?esc(x.dur)+"分":"—"}</td>
-        <td><div class="lib-sub-line" title="付费卡点：${esc(x.paywall)||"—"}">${esc(x.paywall)||"—"}</div></td>
+        <td title="付费卡点：${esc(x.paywall)||"—"}">${paywallHtml(x.paywall)}</td>
         <td>${esc(x.team)||"—"}</td>
         <td class="nw">${x.workDays!=null?x.workDays+" 天":"—"}</td>
         <td title="尚未进入评级"><div class="lib-gd-cell"><span class="gd N">待评级</span><small>尚未进入评级</small></div></td>
@@ -1186,7 +1283,7 @@ function renderEp(){
         const w=r[3];
         const wa=w==="A"?"A":w==="tie"?"tie":null;
         const wb=w==="B"?"B":w==="tie"?"tie":null;
-        return `<tr style="border-top:1px solid var(--line)"><td style="padding:8px 12px;color:var(--sub);font-size:13px">${w&&w!=="tie"?`<span style="color:var(--green)">●</span> `:w==="tie"?`<span style="color:var(--sub)">⚖</span> `:""}${r[0]}</td>${cell(r[1],wa)}${cell(r[2],wb)}</tr>`;
+        return `<tr style="border-top:1px solid var(--line)"><td style="padding:10px 12px;color:var(--sub);font-size:14px">${w&&w!=="tie"?`<span style="color:var(--green)">●</span> `:w==="tie"?`<span style="color:var(--sub)">⚖</span> `:""}${r[0]}</td>${cell(r[1],wa)}${cell(r[2],wb)}</tr>`;
       }).join("")+`</tbody>`;
     // 综合胜负 + 文字总结（右栏）
     const scoreA=rows.filter(r=>r[3]==="A").length, scoreB=rows.filter(r=>r[3]==="B").length;
@@ -1201,7 +1298,7 @@ function renderEp(){
     if(Math.min(A.length,B.length)>0&&Math.abs(A.length-B.length)/Math.max(A.length,B.length)>0.3)
       li.push(`<span style="color:var(--gold)">⚠</span> 两组样本量差异较大（${A.length} vs ${B.length}），均值类指标可能受小样本影响，结论建议结合单剧明细看。`);
     if(A.length===0||B.length===0)li.push(`<span style="color:var(--gold)">⚠</span> ${A.length===0?"A":"B"} 组当前没有圈选到剧目，请放宽该组筛选条件。`);
-    $("#cmpSummary").innerHTML=`<div class="insight" style="margin:0"><div style="margin-bottom:8px">${li[0]}</div>${li.slice(1).map(t=>`<div style="margin:6px 0;font-size:13px;line-height:1.6">${t}</div>`).join("")}<div style="margin-top:10px;font-size:12px;color:var(--sub)">判优口径：各占比、上调数越高越好；下调数、实际工期越少越好。剧数、总时长、集数为中性参考。</div></div>`;
+    $("#cmpSummary").innerHTML=`<div class="insight" style="margin:0"><div style="margin-bottom:8px">${li[0]}</div>${li.slice(1).map(t=>`<div style="margin:6px 0;font-size:15px;line-height:1.6">${t}</div>`).join("")}<div style="margin-top:10px;font-size:12px;color:var(--sub)">判优口径：各占比、上调数越高越好；下调数、实际工期越少越好。剧数、总时长、集数为中性参考。</div></div>`;
     drawBar("c_cmp7",sa.cnt7,sb.cnt7,"A组","B组");
     drawBar("c_cmp30",sa.cnt30,sb.cnt30,"A组","B组");
     const winBadge=tag=>win===tag?` <span class="tag" style="color:#fff;background:var(--green);border:none">🏆 胜</span>`:"";
